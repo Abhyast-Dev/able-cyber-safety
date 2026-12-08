@@ -1,7 +1,7 @@
 /* Optional site-wide counter; no fabricated number if it isn't configured. */
 (function () {
   'use strict';
-  var config = window.ABHYAST_SITE_CONFIG || {};
+  var config = window.ABHYAST_SITE_CONFIG || {goatCounterSiteCode: 'abhyast'};
   var code = String(config.goatCounterSiteCode || '').trim();
   if (!/^[a-zA-Z0-9-]+$/.test(code)) return;
   var container = document.getElementById('visitorCounter');
