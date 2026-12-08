@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#272B6A">
-<meta name="description" content="ABLE™ cyber safety and security awareness activities and printable resources for students and teachers.">
+<meta name="description" content="ABLE™ cyber safety and security awareness activities and printable resources for students and teachers">
 <title>ABLE™ - Cyber Safety and Security Awareness for Students and Teachers | ABHYAST</title>
 <link rel="icon" type="image/png" href="assets/abhyast-logo.png">
 <style>
@@ -15,6 +15,7 @@ header{background:linear-gradient(115deg,var(--navy),#393b91);color:white}.head{
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}@media print{header,.tools,.three,.btn,.teacher,.footer{display:none!important}.panel.show{display:block;box-shadow:none;border:0}.resource a{display:none}}
 .language-tool{display:flex;gap:7px;align-items:center;background:white;border:1px solid var(--stroke);border-radius:12px;padding:6px 9px;color:var(--navy);font-weight:750;font-size:.91rem}.language-tool select{min-width:126px;max-width:200px;border:0;background:#fff;color:var(--navy);padding:5px}.lang-info{height:26px;width:26px;border-radius:50%;background:#e8f7f7;color:var(--navy);border:0;font-weight:800}.translation-help{background:#f0fbfb;border:1px solid #b9e6e6;border-radius:12px;margin-top:10px;padding:11px 14px;color:#20575a;font-size:.91rem}.translation-help.hidden{display:none!important}@media(max-width:620px){.language-tool{width:100%;justify-content:flex-start}}
 .translate-link{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;font-weight:800;background:var(--navy);color:white!important;padding:8px 12px;border-radius:9px;font-size:.85rem}.translate-link:hover{background:var(--pink)}@media(max-width:620px){.language-tool{flex-wrap:wrap}.translate-link{flex:1;min-height:40px}}
+.card-controls{margin-top:12px}.card-reroll{font:inherit;font-size:.85rem;font-weight:750;color:var(--navy);background:#f3f7ff;border:1px solid #ccd7e9;border-radius:10px;padding:8px 10px}.card-reroll:hover{background:#fff8d1}.story-challenge{background:#fff7d9;border:1px solid #ead587;border-radius:15px;padding:15px 17px;margin:12px 0 16px;color:var(--navy)}.teacher-meaning{background:#f1fbfb;border-radius:12px;padding:11px;margin:10px 0}.teacher-meaning .tiny{margin:9px 0 0}
 </style>
 </head>
 <body>
@@ -32,10 +33,17 @@ header{background:linear-gradient(115deg,var(--navy),#393b91);color:white}.head{
 <div id="microSection" class="hidden"><div class="prompt">Try one more small activity</div><div class="micro-tabs" id="microTabs"></div><div class="micro-area" id="microArea"></div><div class="feedback" id="microFeedback" role="status" aria-live="polite"></div></div>
 <details class="teacher"><summary>👩‍🏫 Teacher guidance · learning outcome and explanation</summary><div id="teacherExplore"></div></details>
 </section>
-<section class="panel" id="createPanel" aria-labelledby="createTitle"><h2 id="createTitle">🎭 TAKECARE™ Story Studio</h2><p class="muted">A collaborative, student-led story cycle. Use the prompts as cards or puppets. Teachers decide the timing and format.</p><div class="toolbar"><label class="grade">🏫 Class <select id="gradeCreate"><option value="6">VI</option><option value="7">VII</option><option value="8">VIII</option></select></label><div class="grade-note" id="createGradeExplain"></div><button type="button" class="btn alt" id="restartCycle">🔁 Fresh story</button></div>
-<div class="cards"><div class="drawcard"><small>💡 Cyber concept</small><strong id="conceptCard"></strong></div><div class="drawcard hidden" id="relationWrap"><small>🔗 Relationship</small><strong id="relationCard"></strong></div><div class="drawcard hidden" id="characterWrap"><small>🎭 Characters (choose freely)</small><strong id="characterCard"></strong><div class="tiny">Students may choose any other characters.</div></div></div>
+<section class="panel" id="createPanel" aria-labelledby="createTitle"><h2 id="createTitle">🎭 TAKECARE™ Story Studio</h2><p class="muted">A collaborative, student-led story cycle. Draw a concept at Think and an independent story theme at Know. Choose characters and create your own connection. Teachers decide timing and format.</p><div class="toolbar"><label class="grade">🏫 Class <select id="gradeCreate"><option value="6">VI</option><option value="7">VII</option><option value="8">VIII</option></select></label><div class="grade-note" id="createGradeExplain"></div><button type="button" class="btn alt" id="restartCycle">🔁 Fresh story</button></div>
+<div class="cards">
+  <div class="drawcard"><small>💡 Cyber Concept · THINK</small><strong id="conceptCard"></strong><p class="tiny" style="margin:8px 0 0">Start with what you know or wonder. Unfamiliar concepts are worth exploring, too.</p><div class="card-controls"><button type="button" class="card-reroll" id="redrawConcept" aria-label="Draw another cyber concept">🎲 Draw another concept</button></div></div>
+  <div class="drawcard hidden" id="themeWrap"><small>🧩 Story Theme · KNOW</small><strong id="themeCard"></strong><p class="tiny" id="themeDescription" style="margin:7px 0 0"></p></div>
+  <div class="drawcard hidden" id="characterWrap"><small>🎭 Characters (choose freely) · ENGAGE</small><strong id="characterCard"></strong><p class="tiny">These are suggestions only. Choose two or more, rename them, change their roles, or invent your own. Everyone in the story is fictional.</p><div class="card-controls"><button type="button" class="card-reroll" id="redrawCharacters">🎲 Draw other suggestions</button></div></div>
+</div>
+<div id="storyChallenge" class="story-challenge hidden" role="note"><strong>Your Story Challenge:</strong> <span id="storyChallengeText"></span></div>
 <div class="stagebox"><span class="step" id="stageProgress"></span><h3 id="stageTitle"></h3><p id="stagePrompt"></p><div id="stageInteraction"></div><div class="stage-actions"><button type="button" id="prevStage" class="btn soft">← Previous</button><button type="button" id="nextStage" class="btn primary">Next →</button></div></div>
-<details class="teacher"><summary>👩‍🏫 Teacher guidance and safety oversight</summary><div id="teacherStage"></div><p class="tiny">Watch real classroom conduct; do not judge a learner for portraying a fictional unsafe decision. Do not ask children to disclose actual passwords, private messages, or personal experiences.</p></details>
+<details class="teacher" id="storyTeacherSupport"><summary>👩‍🏫 Teacher support · meaning and safety oversight</summary>
+<div class="teacher-meaning"><button type="button" id="showConceptMeaning" class="btn soft" aria-expanded="false" aria-controls="conceptMeaning">Show meaning</button><p id="conceptMeaning" class="tiny hidden" role="note"></p><p class="tiny">For teacher facilitation. Let learners share their prior understanding first; this area is not access-restricted.</p></div>
+<div id="teacherStage"></div><p class="tiny">Watch real classroom conduct; do not judge a learner for portraying a fictional unsafe decision. Do not ask children to disclose actual passwords, private messages, or personal experiences.</p></details>
 </section>
 <section class="panel" id="libraryPanel" aria-labelledby="libraryTitle"><h2 id="libraryTitle">📚 Download & print</h2><p class="muted">Illustrated activity books for Classes I–V and topic sheets for safety conversations. A4 PDFs.</p><h3 class="category">🖍️ Classes I–V activity books</h3><div class="resource-grid" id="booksList"></div><h3 class="category">🛡️ Cyber safety topic guides</h3><div id="guidesList"></div><h3 class="category">👩‍🏫 Teacher and story resources</h3><div class="resource-grid"><article class="resource"><span class="emoji">🧑‍🏫</span><strong>Teacher facilitation notes</strong><p>Learning outcomes, classroom prompts and safeguarding guidance.</p><a href="cyber-safety-guides/teacher-facilitation-guide.pdf" download>⬇️ Download PDF</a></article><article class="resource"><span class="emoji">🎭</span><strong>TAKECARE™ puppet cards</strong><p>Printable character cards for collaborative storytelling.</p><a href="cyber-safety-guides/takecare-puppet-cards.pdf" download>⬇️ Download PDF</a></article></div><div class="topnote">Teacher note: The printable materials are for guided discussions, not tests or grades. Avoid using real student names or sensitive information in examples.</div></section>
 <details class="sectionline ai-disclosure" id="ai"><summary>🤖 AI Reflection · Am I using AI as a scaffold or a crutch?</summary><div class="ai-inside"><p class="muted">A private, judgment-free reflection—not a test. Select what is closest to how you worked. Nothing is saved.</p><div class="ai-grid">
@@ -94,18 +102,97 @@ const cases = {
 }
 
 // The examples are fictional and can be discussed without asking students to disclose personal experiences.
-const concepts=['Privacy','Cyberbullying','Phishing','Digital footprints','Device security','Consent','Identity','AI-generated messages','Online trust','Oversharing','Deepfake impersonation','Photo biometric privacy','Digital well-being','Echo chambers'];
-const relationships={6:['A friend helps a friend notice a risky choice','A student asks a teacher for guidance','A sibling respects another sibling’s privacy'],7:['Two friends disagree about sharing an image','A group chat puts pressure on one member','One student’s choice creates a problem for another'],8:['One choice triggers several connected consequences','Short-term convenience competes with privacy and trust','A decision affects a family, a class and the wider community']};
-const characters=['Aanya','Kabir','Riya','Meera','Arjun','A teacher','A class monitor','A sibling','A neighbour'];
+// Cyber concepts are drawn with grade-specific pools; a selected pool is uniform.
+// Class VII: 60% from six new concepts, 40% from nine Class VI concepts.
+// Class VIII: 50% from seven VII–VIII additions, 50% from nine Class VI concepts.
+const classVIConcepts=['Data Privacy','Cyberbullying','Phishing','Digital Footprints','Passwords & Device Security','Consent','Oversharing','Digital Well-being','Online Trust'];
+const classVIIAdditions=['Identity','Echo Chambers','Scams & Fraud','Misinformation','AI-Made Content','Deepfakes'];
+const classVIIIAddition=['Face & Photo Privacy'];
+const advancedConcepts=[...classVIIAdditions,...classVIIIAddition];
+const conceptMeanings={
+ 'Data Privacy':'Keeping personal information safe and deciding how it is used or shared.',
+ 'Cyberbullying':'Using digital spaces to hurt, threaten, or repeatedly target someone.',
+ 'Phishing':'Messages or websites that trick people into sharing information or taking unsafe actions.',
+ 'Digital Footprints':'Traces we leave through online actions and information collected about us.',
+ 'Passwords & Device Security':'Ways to protect devices and accounts from unwanted access.',
+ 'Consent':'Asking for and respecting someone’s agreement before sharing or acting.',
+ 'Oversharing':'Sharing more information than is needed or safe.',
+ 'Digital Well-being':'Using technology in ways that support health, balance, and everyday life.',
+ 'Online Trust':'Thinking carefully about which people, messages, and sources to rely on.',
+ 'Identity':'Information and features that help distinguish a person online.',
+ 'Echo Chambers':'Online spaces where we mostly encounter similar views and information.',
+ 'Scams & Fraud':'Dishonest attempts to trick someone into giving money, data, or access.',
+ 'Misinformation':'False or inaccurate information that may be shared without intent to deceive.',
+ 'AI-Made Content':'Text, images, audio, or videos created or changed with AI tools.',
+ 'Deepfakes':'Convincing synthetic or altered media that can falsely show what someone did or said.',
+ 'Face & Photo Privacy':'Protecting images and information that may identify a person or reveal private details.'
+};
+const storyThemes=[
+ {title:'People & Devices',description:'How people use and depend on digital devices.'},
+ {title:'Passing It On',description:'How information moves from one person to another.'},
+ {title:'Believing & Checking',description:'How we decide whom or what to believe online.'},
+ {title:'Choices & Consequences',description:'How small online decisions lead to unexpected outcomes.'},
+ {title:'Personal Space',description:'How we decide what to keep private and why.'},
+ {title:'Friends & Influence',description:"How other people's choices affect our digital behaviour."},
+ {title:'Connected World',description:'How people, devices and services affect one another.'},
+ {title:'Help & Support',description:'How people can work together when something goes wrong.'}
+];
+const peopleCharacters=['a classmate','a younger sibling','an older cousin','a parent or caregiver','a teacher','a neighbour','an online friend','someone new in the group','a school librarian','a digital safety mentor'];
+const thingCharacters=['a phone','an app','a message','a shared photo'];
+const sampleWithoutReplacement=(list,n)=>{const available=[...list],out=[];for(let i=0;i<n&&available.length;i++){out.push(available.splice(Math.floor(Math.random()*available.length),1)[0]);}return out;};
+let drawnTheme=null,drawnCharacters=[],selectedConcept='';
+function pickConcept(grade){
+ if(grade==='6')return random(classVIConcepts);
+ if(grade==='7')return random(Math.random()<.60?classVIIAdditions:classVIConcepts);
+ return random(Math.random()<.50?advancedConcepts:classVIConcepts);
+}
+function drawConcept(){
+ const grade=$('gradeCreate').value;
+ let next=pickConcept(grade);
+ if(next===selectedConcept){for(let tries=0;tries<15&&next===selectedConcept;tries++)next=pickConcept(grade);}
+ selectedConcept=next;$('conceptCard').textContent=next;
+ $('conceptMeaning').textContent=conceptMeanings[next]||'';
+ $('conceptMeaning').classList.add('hidden');
+ $('showConceptMeaning').textContent='Show meaning';$('showConceptMeaning').setAttribute('aria-expanded','false');
+ updateStoryChallenge();
+}
+function drawTheme(){
+ let next=random(storyThemes);
+ if(drawnTheme&&next.title===drawnTheme.title){next=random(storyThemes.filter(t=>t.title!==drawnTheme.title));}
+ drawnTheme=next;$('themeCard').textContent=next.title;$('themeDescription').textContent=next.description;
+ updateStoryChallenge();
+}
+function drawCharacters(){
+ const grade=$('gradeCreate').value;
+ // Two or three people always; at most one optional object in Classes VII–VIII.
+ const includeThing=grade!=='6'&&Math.random()<.5;
+ drawnCharacters=[...sampleWithoutReplacement(peopleCharacters,includeThing?2:3)];
+ if(includeThing)drawnCharacters.push(random(thingCharacters));
+ $('characterCard').textContent=drawnCharacters.join(' · ');
+ updateStoryChallenge();
+}
+function updateStoryChallenge(){
+ const box=$('storyChallenge');
+ const ready=currentStage>=3&&selectedConcept&&drawnTheme&&drawnCharacters.length>=2;
+ box.classList.toggle('hidden',!ready);
+ if(!ready)return;
+ const concept=selectedConcept,theme=drawnTheme.title,grade=$('gradeCreate').value;
+ const message=grade==='6'
+ ?`Create a story using your characters to explore one possible connection between ${concept} and ${theme}. If the connection seems weak, your story may question it and explain why.`
+ :grade==='7'
+ ?`Create a story exploring how two characters might experience ${concept} differently in a situation about ${theme}. They may question whether the theme fits and explain their reasons.`
+ :`Create a story exploring how ${concept} might connect to consequences across people, devices, or platforms in a situation about ${theme}. If the link is uncertain, show that uncertainty and explain why. (A phone, an app, or a message can be a character too.)`;
+ $('storyChallengeText').textContent=message;
+}
 const stages=[
 {name:'Think',student:'Draw a cyber concept. What do you already know? What feels unfamiliar?',teacher:'Invite children to describe the concept in their own words. Avoid supplying a definition too quickly.'},
 {name:'Ask',student:'What questions does your group want to ask about this concept?',teacher:'Encourage clarification questions; do not insist on a single correct question.'},
-{name:'Know',student:'Now draw the relationship prompt. How could it connect to your cyber concept?',teacher:'Reveal the relationship card now. Explain terminology only as needed; the group decides how to portray the connection.'},
-{name:'Engage',student:'Choose characters freely. Create a fictional story, comic, puppet scene or oral narration that connects the concept and relationship.',teacher:'Let learners build and share responsibility. Fictional unsafe choices are allowed as story elements; keep classroom conduct safe.'},
+{name:'Know',student:'How might your cyber concept connect with this theme? What supports that connection? It is also okay to explain why a connection seems weak or uncertain.',teacher:'Invite learners to explore possibilities and question weak links. Ask what examples or evidence support the connection; do not supply a preferred answer or force a match.'},
+{name:'Engage',student:'Choose two or more characters freely. Create a fictional story, comic, puppet scene or oral narration that explores or questions a possible concept–theme connection.',teacher:'Let learners decide how to portray a connection, a tension, or a well-reasoned doubt about the pairing. Do not demand a perfect match. Fictional unsafe choices can be discussed safely.'},
 {name:'Confirm',student:'Is your group ready to share its intended message? Decide together.',teacher:'Confirm means readiness to share, not checking an answer against a hidden key.'},
-{name:'Assess',student:'Present your story. Ask the audience: What idea did you receive? Was it the one we intended?',teacher:'Compare group intention and audience understanding. Invite oral responses without collecting personal data.'},
-{name:'Reflect',student:'What did the audience understand? What surprised you or differed from your intended message?',teacher:'Focus on feedback, meaning and different perspectives rather than a score.'},
-{name:'Evaluate',student:'What evidence supports the choices in the story? What seems inconsistent? Can anyone offer a different ending or interpretation?',teacher:'Audience learners may orally share alternative versions. Then begin a new Think cycle; no resubmission required.'}
+{name:'Assess',student:'Present your story. Then ask your audience: What idea did you receive? Was it the one we meant to deliver?',teacher:"Compare intention with what was received. Only gather the audience's answers here; don't fix anything yet."},
+{name:'Reflect',student:'What did the audience understand? How does that compare with what you intended? Would you keep your story as it is, explain something differently, or change a part? Why?',teacher:'Learners decide whether a change would improve communication. They may keep the story, explain a choice, or improvise a single revised line or scene. A full repeat is unnecessary; no response is scored.'},
+{name:'Evaluate',student:'Which decisions in the story helped protect people? Which might create risks? What evidence supports your thinking? Could another decision or ending be justified?',teacher:'Examine the cyber safety reasoning, possible consequences, trade-offs and uncertainty, not merely a safe/unsafe label. Invite evidence-based alternatives from the audience, then begin a new Think.'}
 ];
 function navigate(path){for(const [name,button] of [['explore','navExplore'],['create','navCreate'],['library','navLibrary']]){
  const active=name===path;$(name+'Panel').classList.toggle('show',active);$(button).classList.toggle('active',active);$(button).setAttribute('aria-expanded',String(active));}
@@ -132,19 +219,48 @@ function renderMicro(type){let b=$('microArea');b.replaceChildren();$('microFeed
 }
 $('gradeExplore').onchange=loadCase;$('nextCase').onclick=loadCase;
 let currentStage=0;
-function freshCycle(){currentStage=0;$('conceptCard').textContent=random(concepts);$('relationCard').textContent='';$('characterCard').textContent='';renderStage()}
-function renderStage(){const s=stages[currentStage],g=$('gradeCreate').value; $('createGradeExplain').textContent=gradeDescriptions[g];$('stageProgress').textContent=`Stage ${currentStage+1} of 8`;$('stageTitle').textContent=s.name;$('stagePrompt').textContent=s.student;$('teacherStage').replaceChildren(el('p','',s.teacher));$('prevStage').disabled=currentStage===0;$('nextStage').textContent=currentStage===7?'🔁 Begin new Think':'Next →';
- $('relationWrap').classList.toggle('hidden',currentStage<2);$('characterWrap').classList.toggle('hidden',currentStage<3);
- let extra=$('stageInteraction');extra.replaceChildren();
- if(currentStage===1){extra.append(el('p','tiny','Discuss your questions aloud; you do not need to record them.'))}
- if(currentStage===2){if(!$('relationCard').textContent)$('relationCard').textContent=random(relationships[g]);extra.append(el('p','tiny',g==='6'?'Show one direct relationship.':g==='7'?'Compare different viewpoints.':'Show connected choices and consequences.'))}
- if(currentStage===3){if(!$('characterCard').textContent){const first=random(characters);$('characterCard').textContent=first+' · '+random(characters.filter(c=>c!==first));}extra.append(el('p','tiny','Characters are optional prompts; choose freely. Create a fictional story, not a personal disclosure.'))}
- if(currentStage===4)extra.append(el('div','topnote','Students decide together when they are ready to share.'));
- if(currentStage===5){extra.append(el('p','prompt','After sharing, ask the audience to tell the story’s main message in their own words.'));extra.append(el('p','tiny','Compare what was meant with what was understood. No scores or names are saved.'))}
- if(currentStage===6)extra.append(el('div','topnote','What surprised us in the audience feedback? What perspectives differed?'));
- if(currentStage===7)extra.append(el('div','topnote','Audience learners may tell an alternative version orally. Then start a new Think; a revised performance is not required.'));
+function freshCycle(){
+ currentStage=0;selectedConcept='';drawnTheme=null;drawnCharacters=[];
+ $('themeCard').textContent='';$('themeDescription').textContent='';$('characterCard').textContent='';
+ drawConcept();renderStage();
 }
-$('gradeCreate').onchange=freshCycle;$('restartCycle').onclick=freshCycle;$('prevStage').onclick=()=>{if(currentStage>0){currentStage--;renderStage()}};$('nextStage').onclick=()=>{if(currentStage===7)freshCycle();else{currentStage++;renderStage()}};
+function renderStage(){
+ const s=stages[currentStage],g=$('gradeCreate').value;
+ $('createGradeExplain').textContent=gradeDescriptions[g];
+ $('stageProgress').textContent=`Stage ${currentStage+1} of 8`;
+ $('stageTitle').textContent=s.name;$('stagePrompt').textContent=s.student;
+ $('teacherStage').replaceChildren(el('p','',s.teacher));
+ $('prevStage').disabled=currentStage===0;
+ $('nextStage').textContent=currentStage===7?'🔁 Begin new Think':'Next →';
+ $('themeWrap').classList.toggle('hidden',currentStage<2);
+ $('characterWrap').classList.toggle('hidden',currentStage<3);
+ const extra=$('stageInteraction');extra.replaceChildren();
+ if(currentStage===1)extra.append(el('p','tiny','Discuss your questions aloud; you do not need to record them.'));
+ if(currentStage===2){
+   if(!drawnTheme)drawTheme();
+   extra.append(el('p','tiny','Read the theme and its description. Explore whether a meaningful connection to your concept exists.'));
+   extra.append(el('p','topnote','Your group decides whether and how these ideas connect. If the link seems weak, describe what is missing or uncertain. A thoughtful question is as valuable as a confident connection.'));
+ }
+ if(currentStage===3){
+   if(!drawnCharacters.length)drawCharacters();
+   extra.append(el('p','tiny','Discuss a possible connection—or why it may not hold—then invent your fictional story using two or more characters.'));
+ }
+ if(currentStage===4)extra.append(el('div','topnote','Students decide together when they are ready to share.'));
+ if(currentStage===5){extra.append(el('p','prompt','Listen to what the audience understood.'));extra.append(el('p','tiny','Gather the audience’s responses only; save any changes for Reflect. No scores or names are saved.'));}
+ if(currentStage===6)extra.append(el('div','topnote','Your group decides: keep the story, explain a point, or try a changed line or scene. Be ready to say why. No revision is compulsory.'));
+ if(currentStage===7)extra.append(el('div','topnote','Discuss evidence, possible risks, benefits, trade-offs and uncertainty. More than one ending may be reasonable if it can be justified. Then begin a new Think cycle.'));
+ updateStoryChallenge();
+}
+$('redrawConcept').onclick=drawConcept;
+$('redrawCharacters').onclick=()=>{if(currentStage>=3)drawCharacters();};
+$('showConceptMeaning').onclick=()=>{
+ const hidden=$('conceptMeaning').classList.toggle('hidden');
+ $('showConceptMeaning').textContent=hidden?'Show meaning':'Hide meaning';
+ $('showConceptMeaning').setAttribute('aria-expanded',String(!hidden));
+};
+$('gradeCreate').onchange=freshCycle;$('restartCycle').onclick=freshCycle;
+$('prevStage').onclick=()=>{if(currentStage>0){currentStage--;renderStage();}};
+$('nextStage').onclick=()=>{if(currentStage===7)freshCycle();else{currentStage++;renderStage();}};
 const books=[
 ['🖍️','Class I · I','Digital habits, permission, family and trusted adults','activity-books/ABLE_Class_I_Activity_Book.pdf'],
 ['📷','Class II · ME','Photos, voice, devices and screen time','activity-books/ABLE_Class_II_Activity_Book.pdf'],
